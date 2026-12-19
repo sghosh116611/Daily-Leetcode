@@ -1,33 +1,34 @@
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
-        List<List<Integer>> result = new ArrayList<>();
+        int n = nums.length - 1;
         Arrays.sort(nums);
+        List<List<Integer>> result = new ArrayList<>();
 
-        for(int i = 0; i < nums.length - 2; i++){
-            if(i > 0 && nums[i - 1] == nums[i]) continue;
-            long sum = 0;
-            int low = i + 1;
-            int high = nums.length - 1;
-            while(low < high){
-                sum = nums[i] + nums[low] + nums[high];
-                if(sum == 0){
-                    List<Integer> row = new ArrayList<>();
-                    row.add(nums[i]);
-                    row.add(nums[low]);
-                    row.add(nums[high]);
-                    low++;
-                    high--;
+        for(int i = 0; i <= n - 2; i++) {
+            if(i > 0 && nums[i] == nums[i - 1]) continue;
 
-                    result.add(row);
+            int left = i + 1;
+            int right = n;
 
-                    while(low < high && nums[low] == nums[low - 1]) low++;
-                    while(high < nums.length - 1 && high >= 0 && nums[high] == nums[high + 1]) high--;
-                }else if(sum > 0){
-                    high--;
-                }else{
-                    low++;
-                }
-                
+            while(left < right) {
+
+                long sum = nums[i] + nums[left] + nums[right];
+                if(sum == 0L) {
+                    List<Integer> ans = new ArrayList<>();
+                    ans.add(nums[i]);
+                    ans.add(nums[left]);
+                    ans.add(nums[right]);
+
+                    result.add(ans);
+
+                    while(left + 1 <= n && nums[left] == nums[left + 1]) left++;
+                    while(right - 1 >= 0 && nums[right] == nums[right - 1]) right--;
+                    
+                    left++;
+                    right--;
+                } 
+                else if(sum > 0) right--;
+                else left++;
             }
         }
 
